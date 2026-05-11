@@ -1,0 +1,41 @@
+NodeJs App : 
+1.First create node project
+2.Then go on aws and create EC2 instance , create new key-pair download it , copy its public ip
+3.Open terminal where the key-pair is stored , i.e, Downloads folder
+4.Give permission : chmod 400 node-key.pem
+5.Connect to EC2 instance : ssh -i node-key.pem ubuntu@YOUR_PUBLIC_IP     , type : yes
+6.Now ubuntu terminal gets open : Enter the following 
+	>sudo apt update
+	>sudo apt install nodejs npm -y
+	>node -v
+>npm -v
+7.Open new terminal through nodeJs project folder (‘StaticWeb-NodeJs’)
+8.Delete node_modules by going to location manually , otherwise requires time
+9. Upload Project Files to EC2 : 
+If key-pair is immediate outside the main project folder then : 
+scp -i node-key.pem -r StaticWeb-NodeJs ubuntu@YOUR_PUBLIC_IP:/home/ubuntu/
+
+Otherwise give path of the key-pair : 
+scp -i "C:\Users\Limesh Warude\Downloads\nodejs-key.pem" -r StaticWeb-NodeJs ubuntu@13.60.200.30:/home/ubuntu/
+
+Come back to instance terminal , now all the files from the local machine to instace are there
+10. If disconnected: join again 
+ssh -i node-key.pem ubuntu@YOUR_PUBLIC_IP
+11.Go to project folder :  cd StaticWeb-NodeJs
+12.run commands :
+npm install
+npm run dev
+
+
+Allow Port 3000 in AWS :
+1.check security group name by going to all instances
+2.Now go : Network & Security -> security groups 
+3.check for security group name of your instance -> click on ‘Inbound Rules’ (which is beside of details ) -> Edit Inbound Rules
+4.At bottom left corner -> add rules -> 
+TYPE : custom TCP , PORT : 3000 , SOURCE:Anywhere
+And then save rules
+5. Open Browser
+http://YOUR_PUBLIC_IP:3000
+
+
+ 
